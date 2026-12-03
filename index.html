@@ -1,0 +1,87 @@
+---
+layout: default
+title: Adhil Ahmed
+---
+
+<div class="hero-full-container background-image-container white-text-container"
+	style="background-image: url('/img/hero/hero-monitor.jpg')">
+	<div class="container">
+		<div class="row">
+			<div class="col-xs-12">
+				<div class="hero-full-wrapper">
+					<div class="text-content">
+						<h1>Hello, I am <br>
+							<span id="typed-strings">
+								<span>Adhil</span>
+								<span>an ML researcher for life sciences</span>
+							</span>
+							<span id="typed"></span>
+						</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="container home-content">
+	<div>
+		<div>
+
+			<div class="template-example">
+				<h2 class="template-title-example">Marhaba<span class="greeting-mark" style="margin: 0 0.18em">!</span><span lang="ar" dir="rtl">مرحبا</span></h2>
+				<p class="social-icons">
+					<a href="https://github.com/starkAhmed43" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa fa-github"></i></a>
+					<a href="https://www.linkedin.com/in/starkahmed43/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa fa-linkedin"></i></a>
+					<a href="mailto:da24s023@smail.iitm.ac.in" aria-label="Email" title="Email"><i class="fa fa-envelope"></i></a>
+					<a href="/Adhil_Ahmed_CV.pdf" target="_blank" rel="noopener" aria-label="CV" title="CV (PDF)"><i class="ai ai-cv"></i></a>
+				</p>
+				<p>
+					I am an ML researcher working on problems in biology and chemistry. Most of my work is about enzymes: how to predict what they do, and how to test those predictions fairly.
+				</p>
+				<p>
+					I am doing an MS by Research in Data Science and AI at <a href="https://wsai.iitm.ac.in" target="_blank" rel="noopener">IIT Madras</a>, in the <a href="https://bisect-group.github.io/" target="_blank" rel="noopener">BiSECt Lab</a> with <a href="https://wsai.iitm.ac.in/faculty/nirav-bhatt/" target="_blank" rel="noopener">Prof. Nirav Bhatt</a>. My thesis project, <a href="https://bisect-group.github.io/Leak-CURBER/" target="_blank" rel="noopener">Leak-CURBER</a>, is a benchmark for 10 enzyme tasks. It is at NeurIPS 2026, in the Evaluations and Datasets Track. When I retrained 17 published models on splits that block data leakage, their regression error rose by up to 58%.
+				</p>
+				<p>
+					I also like making models run fast. For a course project, I wrote a fused Metal kernel for bilinear upsampling in Apple's MLX. On 53 real-model workloads it is 16.6x faster than stock MLX, and the change is <a href="https://github.com/ml-explore/mlx/pull/4812" target="_blank" rel="noopener">open as a PR upstream</a>. I also build LLM pipelines that pull grounded evidence out of technical PDFs.
+				</p>
+				<p>
+					Before data science, I studied automobile engineering at MIT, Anna University. For my final-year project, my team benchmarked object detectors on a Jetson Nano for low-light driving. We then built a low-cost LiDAR mapping robot on ROS 2. I also hold a BS in Data Science and Applications from IIT Madras.
+				</p>
+			</div>
+
+			<div class="template-example projects">
+				<h2 class="template-title-example">Projects</h2>
+				<div class="project">
+					<div class="project-head"><strong>Leak-CURBER</strong> <span class="project-tag">NeurIPS 2026</span></div>
+					<p>Leakage-controlled benchmark for 10 enzyme tasks, built from 625K enzyme-reaction pairs across 10 databases. I retrained 17 published models on its splits.</p>
+					<p class="project-links"><a href="https://bisect-group.github.io/Leak-CURBER/" target="_blank" rel="noopener">Project page</a> &middot; <a href="https://openreview.net/forum?id=Tn4JHggWJI" target="_blank" rel="noopener">OpenReview</a></p>
+				</div>
+				<div class="project">
+					<div class="project-head"><strong>Fused bilinear upsampling for MLX</strong> <span class="project-tag">Metal, C++</span></div>
+					<p>A fused Metal kernel and C++ primitive for Apple Silicon. Geometric-mean speed-up over stock MLX on 53 workloads: 16.6x forward, 13.9x forward and backward.</p>
+					<p class="project-links"><a href="https://github.com/starkAhmed43/cs6886-mlx-upsample" target="_blank" rel="noopener">Code</a> &middot; <a href="https://github.com/ml-explore/mlx/pull/4812" target="_blank" rel="noopener">PR #4812</a></p>
+				</div>
+				<div class="project">
+					<div class="project-head"><strong>Fast attention in C</strong> <span class="project-tag">C, OpenMP</span></div>
+					<p>Attention for N=4096 on an Apple M1, from 1.84 s for the naive version down to 14.1 ms with tiling, fusion and 6 OpenMP threads.</p>
+					<p class="project-links"><a href="https://github.com/starkAhmed43/CS6886_A5" target="_blank" rel="noopener">Code</a></p>
+				</div>
+				<div class="project">
+					<div class="project-head"><strong>Quantized MobileNet-v2</strong> <span class="project-tag">PyTorch</span></div>
+					<p>Trained MobileNet-v2 on CIFAR-10 to 93.98% and compressed it with my own quantization code: 3.7x smaller at 93.86%, or 6.6x smaller at 90.80%.</p>
+					<p class="project-links"><a href="https://github.com/starkAhmed43/CS6886_A2" target="_blank" rel="noopener">Code</a></p>
+				</div>
+				<div class="project">
+					<div class="project-head"><strong>Cross-platform LLM inference lab</strong> <span class="project-tag">MLX, CUDA</span></div>
+					<p>A benchmark harness for LLM serving on Apple Metal and NVIDIA CUDA, with load generators, backend adapters and an OpenAI-compatible gateway.</p>
+					<p class="project-links"><a href="https://github.com/starkAhmed43/cross-platform-llm-inference-lab" target="_blank" rel="noopener">Code</a></p>
+				</div>
+				<div class="project">
+					<div class="project-head"><strong>Low-cost mapping robot</strong> <span class="project-tag">BE project, 2023</span></div>
+					<p>We ran four object detectors on a Jetson Nano for low-light driving, and SSD MobileNet V2 held above 25 FPS. We then built a 2.4 kg LiDAR robot on ROS 2, with SLAM tested in Gazebo, for about Rs 24,100 in parts.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

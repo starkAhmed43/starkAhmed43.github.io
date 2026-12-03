@@ -1,0 +1,77 @@
+{% comment %}
+Mirrored Arabic/English typing hero (parked, not rendered).
+To turn it on: replace the hero h1 in index.html with the markup below, and put the CSS and JS back in
+_layouts/default.html (JS goes in the DOMContentLoaded handler instead of the typed.js call).
+Markup:
+						<h1 class="mirror" aria-label="Hello, I am Adhil, an ML researcher for life sciences">
+							<div class="mirror-col mirror-ar" lang="ar" dir="rtl" aria-hidden="true">
+								<div class="mirror-row">مرحبا، أنا</div>
+								<div class="mirror-typed" id="typed-ar"></div>
+							</div>
+							<div class="mirror-col mirror-en" lang="en" dir="ltr" aria-hidden="true">
+								<div class="mirror-row">Hello, I am</div>
+								<div class="mirror-typed" id="typed-en"></div>
+							</div>
+						</h1>
+
+CSS (inside <style>):
+      /* Mirrored hero: Arabic grows left from the axis, English grows right from it.
+         Landscape: Arabic 10vw-35vw, axis at 36vw, English 37vw-62vw (the face is right of 62vw). */
+      .hero-full-container { position: relative; }
+      .hero-full-container .col-xs-12 { position: static; }
+      .hero-full-container h1.mirror {
+        position: absolute; top: 50%; transform: translateY(-50%); margin: 0;
+        left: 10vw; width: 52vw; display: grid; grid-template-columns: 25vw 25vw; column-gap: 2vw;
+        font-size: clamp(22px, 2.5vw, 56px); line-height: 1.25;
+      }
+      .mirror-col { min-width: 0; }
+      .mirror-ar { text-align: right; font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", sans-serif; font-size: 1.1em; line-height: 1.136; }
+      .mirror-row, .mirror-typed { white-space: normal; }
+      .mirror-typed { min-height: 2.5em; }
+      .mirror-ar .mirror-typed { min-height: 2.27em; }
+      .mirror-cursor { display: inline-block; width: .07em; height: .9em; margin: 0 .05em; vertical-align: -.1em; background: currentColor; animation: mirror-blink 1s step-end infinite; }
+      .mirror-rest { visibility: hidden; }
+      @keyframes mirror-blink { 50% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .mirror-cursor { animation: none; } }
+      @media (max-width: 767px) {
+        .hero-full-container h1.mirror {
+          left: 6vw; right: 6vw; width: auto; display: block; font-size: clamp(26px, 8vw, 40px); line-height: 1.25;
+        }
+        .mirror-ar { margin-bottom: .5em; }
+      }
+
+JS (inside the DOMContentLoaded handler):
+            var ar = document.getElementById("typed-ar"), en = document.getElementById("typed-en");
+            if (!ar || !en) return;
+            var pairs = [
+                { en: "Adhil", ar: "عادل", type: 1600 },
+                { en: "an ML researcher for\u00a0life\u00a0sciences", ar: "باحث في تعلم الآلة لعلوم\u00a0الحياة", type: 2600 }
+            ].map(function (x) { return { en: Array.from(x.en), ar: Array.from(x.ar), type: x.type }; });
+            var views = [[en, "en"], [ar, "ar"]].map(function (v) {
+                var el = v[0], k = v[1];
+                el.innerHTML = '<span class="mirror-shown"></span><span class="mirror-cursor"></span><span class="mirror-rest"></span>';
+                return { k: k, shown: el.children[0], rest: el.children[2] };
+            });
+            function show(pair, p) {
+                views.forEach(function (v) {
+                    var c = pair[v.k], n = Math.round(p * c.length);
+                    v.shown.textContent = c.slice(0, n).join("");
+                    v.rest.textContent = c.slice(n).join("");
+                });
+            }
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                show(pairs[pairs.length - 1], 1);
+                return;
+            }
+            var HOLD = 2000, DEL = 800, PAUSE = 400, i = 0, t0 = performance.now();
+            (function frame(now) {
+                var pair = pairs[i], t = now - t0, p;
+                if (t < pair.type) p = t / pair.type;
+                else if (t < pair.type + HOLD) p = 1;
+                else if (t < pair.type + HOLD + DEL) p = 1 - (t - pair.type - HOLD) / DEL;
+                else p = 0;
+                show(pair, p);
+                if (t >= pair.type + HOLD + DEL + PAUSE) { i = (i + 1) % pairs.length; t0 = now; }
+                requestAnimationFrame(frame);
+            })(t0);
+{% endcomment %}

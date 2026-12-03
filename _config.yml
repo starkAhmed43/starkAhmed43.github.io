@@ -1,0 +1,6 @@
+name: Adhil Ahmed
+url: https://starkahmed43.github.io
+
+# seo tag
+plugins:
+  - jekyll-seo-tag

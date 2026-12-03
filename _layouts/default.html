@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <meta content="Adhil Ahmed, personal website" name="description">
+    <meta name="google" content="notranslate" />
+    <meta content="Adhil Ahmed" name="author">
+
+    <!-- Disable tap highlight on IE -->
+    <meta name="msapplication-tap-highlight" content="no">
+
+    <title>{{page.title}}</title>
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon/favicon-192.png">
+    <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png">
+    <link href="/css/default.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      /* Homepage photo: one crop per screen shape (chosen in hero_crop_tool.html).
+         Photo area = full width x 90% of window height; thresholds are window width/height. */
+      .hero-full-container { background-position: center center !important; }
+      @media (max-aspect-ratio: 62/100) { .hero-full-container { background-image: url('/img/hero/hero-phone.jpg') !important; } }
+      @media (min-aspect-ratio: 62/100) and (max-aspect-ratio: 113/100) { .hero-full-container { background-image: url('/img/hero/hero-tabletP.jpg') !important; } }
+      @media (min-aspect-ratio: 113/100) and (max-aspect-ratio: 164/100) { .hero-full-container { background-image: url('/img/hero/hero-tabletL.jpg') !important; } }
+      @media (min-aspect-ratio: 164/100) and (max-aspect-ratio: 187/100) { .hero-full-container { background-image: url('/img/hero/hero-laptop.jpg') !important; } }
+      @media (min-aspect-ratio: 230/100) { .hero-full-container { background-image: url('/img/hero/hero-ultrawide.jpg') !important; } }
+      /* One font system: Lato headings, Nunito Sans text; only the hero h1 keeps Roboto */
+      body, p, li, a, footer, blockquote, .btn {
+        font-family: -apple-system, BlinkMacSystemFont, "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+      }
+      h1, h2, h3, h4, .h1, .h2, .h3, .h4, .page-title, .projects .project-head strong {
+        font-family: -apple-system, BlinkMacSystemFont, Lato, "Helvetica Neue", Arial, sans-serif;
+      }
+      .hero-full-container h1, .hero-full-container h1 span { font-family: -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif !important; }
+      body, p { letter-spacing: normal; font-weight: 400; }
+      body, p, li { font-size: 17px; line-height: 1.6; }
+      h1, h2, h3, h4 { letter-spacing: normal; }
+      .home-content .template-title-example { font-weight: 700; }
+      .template-example .page-title { font-size: 42px; font-weight: 700; margin-top: 90px; }
+      .resume-item h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+      .footer-container p { font-size: 15px; }
+      .footer-container { margin: 0 !important; padding: 48px 0 32px !important; }
+      .footer-container p { margin: 0; }
+      .section-container:last-of-type { padding-bottom: 0; }
+      .resume-row:last-child { padding-bottom: 0; }
+      .projects .project:last-child, .template-example.projects { margin-bottom: 0; }
+      .section-container .template-example:last-child { margin-bottom: 0; }
+      /* Hero text wraps left of the face; min-height reserves the typed lines so the hero does not jump */
+      @media (min-width: 768px) { .hero-full-container h1 { max-width: 42vw; } }
+      .hero-full-container h1 { min-height: 3.6em; }
+      @media (max-width: 767px) { .hero-full-container h1 { font-size: 10vw; } }
+      /* Projects list */
+      .projects .project { margin-bottom: 22px; }
+      .projects .project p { margin: 2px 0 0; }
+      .projects .project-head strong { font-size: 18px; }
+      .projects .project-tag { color: #888; font-size: 14px; margin-left: 6px; }
+      .projects .project-links { font-size: 15px; margin-top: 4px; }
+      /* Home nav readability (enable together with the nav above)
+      body:has(.hero-full-container) .navbar-inverse .navbar-nav > li > a { color: #fff !important; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+      */
+      /* Single centred text column */
+      .home-content { width: auto !important; max-width: 720px; margin: 0 auto; padding: 0 15px; }
+      /* Social icons: row under the heading on phones, floating bar from 768px */
+      .home-content .social-icons { display: flex; gap: 16px; margin: 0 0 20px; }
+      .home-content .social-icons a { font-size: 26px !important; line-height: 1; color: inherit; transition: color .15s; }
+      .home-content .social-icons a:hover, .home-content .social-icons a:focus { color: #0a66c2; text-decoration: none; }
+      @media (min-width: 768px) {
+        .home-content .social-icons {
+          position: fixed; right: 24px; top: 50%; transform: translateY(-50%); z-index: 100;
+          flex-direction: column; gap: 16px; margin: 0; padding: 14px 10px;
+          background: rgba(255,255,255,.85); border-radius: 30px; box-shadow: 0 2px 10px rgba(0,0,0,.2);
+          color: #333;
+        }
+      }
+      /* Keep the bar clear of the text column on narrow tablets */
+      @media (min-width: 768px) and (max-width: 900px) { .home-content { margin-left: 24px; margin-right: 90px; } }
+    </style>
+    {% if site.google_analytics %}
+    {% include analytics.html %}
+    {% endif %}
+
+</head>
+
+<body class="minimal">
+    {% comment %}
+    <header>
+        <nav class="navbar  navbar-fixed-top navbar-inverse">
+            <div class="container">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+                    data-target="#navbar-collapse" aria-expanded="false">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbar-collapse">
+                    <ul class="nav navbar-nav ">
+                        <li><a href="{{ site.baseurl }}/index.html" title="">01 : Home</a></li>
+                        <li><a href="{{ site.baseurl }}/cv.html" title="">02 : CV</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    {% endcomment %}
+
+    {{content}}
+
+    <footer class="footer-container text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12">
+                    <p>© Adhil Ahmed 2026</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (document.getElementById("typed")) type();
+            movingBackgroundImage();
+        });
+    </script>
+
+
+    <script type="text/javascript" src="/js/main.js?v=2"></script>
+</body>
+
+</html>
